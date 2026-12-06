@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class UserSessionToken extends Model
+class RefreshToken extends Model
 {
     protected $guarded = ['id'];
 
@@ -15,6 +15,7 @@ class UserSessionToken extends Model
             'expires_at' => 'datetime',
             'used_at' => 'datetime',
             'revoked_at' => 'datetime',
+            'last_used_at' => 'datetime',
         ];
     }
 

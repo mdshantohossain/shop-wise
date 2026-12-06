@@ -3,24 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\LoginRequest;
+use App\Http\Requests\LogoutRequest;
+use App\Http\Requests\RefreshTokenRequest;
+use App\Http\Requests\RefreshTokenRequest as AuthRefreshTokenRequest;
 use App\Http\Requests\UserRegisterRequest;
 use App\Http\Resources\UserResource;
 use App\Models\UserSession;
 use App\Services\AuthService;
-use App\Supports\AuthCookie;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
-    public function me()
-    {
-        return response()->json([
-            'success' => true,
-            'data' => new UserResource(auth()->user()),
-        ]);
-    }
-
     /**
      * @throws \Throwable
      */
@@ -45,107 +39,76 @@ class AuthController extends Controller
     {
         $inputs = $request->validated();
 
-        return response()->json([
-            'success' => true,
-            'data' => $inputs
-        ]);
-
         // login
-        $res = $authService->login($inputs);
-
-        $data = [
-            'user' => new UserResource($res['user']),
-            'access_token' => $res['access_token'],
-            'expires_in' => $res['expires_in'],
-        ];
-
-        if($inputs['device_type'] === 'web') {
-            return response()->json([
-                'success' => true,
-                'message' => 'Login successful',
-
-                'data' => $data,
-            ])->withCookie(
-                AuthCookie::make($res['refresh_token'])
-            );
-        }
-
-        $data['refresh_token'] = $res['refresh_token'];
+        $res = $authService->login($inputs, ['seller', 'user']);
 
         return response()->json([
             'success' => true,
             'message' => 'Login successful',
-            'data' => $data
-        ]);
-    }
-
-    public function webRefreshToken(Request $request, AuthService $authService)
-    {
-        $refreshToken = $request->cookie(
-            config('authentication.cookie_name')
-        );
-
-        if(!$refreshToken) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Token not found',
-            ], 404);
-        }
-
-        $credentials = $authService->refresh($refreshToken);
-
-        if($credentials['invalid'])
-        {
-            return response()->json([
-                'success' => false,
-                'message' => 'Invalid refresh token',
-            ], 401);
-        }
-
-        return response()->json([
-            'success' => true,
             'data' => [
-                'access_token' => $credentials['access_token'],
-                'expires_in' => $credentials['expires_in'],
+                'user' => new UserResource($res['user']),
+                'access_token' => $res['access_token'],
+                'refresh_token' => $res['refresh_token'],
+                'expires_at' => $res['expires_at']
             ]
-        ], 201)->withCookie(
-            AuthCookie::make($credentials['refresh_token'])
-        );
+        ]);
     }
 
-    public function mobileRefreshToken(Request $request, AuthService $authService)
+    /**
+     * @throws \Throwable
+     */
+    public function systemLogin(LoginRequest $request, AuthService $authService)
     {
-        $validated = $request->validate([
-            'refresh_token' => ['required', 'string'],
-        ]);
+        $inputs = $request->validated();
 
-        $credentials = $authService->refresh(
-            $validated['refresh_token']
-        );
-
-        if($credentials['invalid'])
-        {
-            return response()->json([
-                'success' => false,
-                'message' => 'Invalid refresh token',
-            ], 401);
-        }
+        // login
+        $res = $authService->login($inputs, ['system']);
 
         return response()->json([
             'success' => true,
+            'message' => 'Login successful',
             'data' => [
-                'access_token' => $credentials['access_token'],
-                'refresh_token' => $credentials['refresh_token'],
-                'expires_in' => $credentials['expires_in'],
-            ],
+                'user' => new UserResource($res['user']),
+                'access_token' => $res['access_token'],
+                'refresh_token' => $res['refresh_token'],
+                'expires_at' => $res['expires_at']
+            ]
         ]);
     }
 
-    public function webLogout(Request $request, AuthService $authService)
+    /**
+     * @throws \Throwable
+     */
+    public function refresh(RefreshTokenRequest $request, AuthService $authService)
     {
-        $refreshToken = $request->cookie(
-            config('authentication.cookie_name')
-        );
+        $res = $authService->refresh($request->refresh_token);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Refresh token successful',
+            'data' => [
+                'user' => new UserResource($res['user']),
+                'access_token' => $res['access_token'],
+                'refresh_token' => $res['refresh_token'],
+                'expires_at' => $res['expires_at']
+            ],
+        ], 201);
+    }
+
+    /**
+     * @throws \Throwable
+     */
+    public function logout(LogoutRequest $request, AuthService $authService)
+    {
+        $tokenName = $request->user()->role === 'system'
+            ? config('authentication.admin_refresh_token')
+            : config('authentication.refresh_token');
+
+        $isWeb = $request->device_type === 'web';
+
+        $refreshToken = $isWeb
+            ? $request->cookie($tokenName)
+            : $request->refresh_token;
 
         if ($refreshToken) {
             $authService->logout($refreshToken);
@@ -154,26 +117,12 @@ class AuthController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Logged out successfully.',
-        ])->withCookie(AuthCookie::forget());
+        ]);
     }
 
     /**
      * @throws \Throwable
      */
-    public function mobileLogout(Request $request, AuthService $authService)
-    {
-        $validated = $request->validate([
-            'refresh_token' => ['required', 'string'],
-        ]);
-
-        $authService->logout($validated['refresh_token']);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Logged out successfully.',
-        ]);
-    }
-
     public function logoutAll(Request $request, AuthService $authService)
     {
         $authService->logoutAll($request->user());

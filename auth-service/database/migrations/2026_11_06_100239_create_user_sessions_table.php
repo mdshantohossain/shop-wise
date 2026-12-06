@@ -27,12 +27,10 @@ return new class extends Migration
             $table->text('user_agent')->nullable();
             $table->timestamp('expires_at');
             $table->timestamp('last_used_at')->nullable();
-            $table->timestamp('revoke_at')->nullable();
+            $table->timestamp('revoked_at')->nullable();
             $table->timestamps();
 
-            $table->index(['user_id', 'revoke_at']);
-            $table->index('expires_at');
-
+            $table->index(['user_id', 'revoked_at', 'expires_at']);
         });
     }
 

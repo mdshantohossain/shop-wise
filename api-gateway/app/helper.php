@@ -8,7 +8,12 @@ use Illuminate\Support\Facades\Http;
 function forward(string $url, Request $request)
 {
     try {
-        $http = Http::acceptJson()
+        $http = Http::withHeaders([
+            'Authorization'   => $request->header('Authorization'),
+            'X-Forwarded-For' => $request->ip(),
+            'Cookie'          => $request->header('Cookie'),
+        ])
+            ->acceptJson()
             ->asJson()
             ->connectTimeout(3)
             ->timeout(10)
@@ -21,14 +26,20 @@ function forward(string $url, Request $request)
                 throw: false
             );
 
-        $res = match (strtoupper($request->method())) {
-            'GET'  => $http->get($url, $request->query()),
-            'POST' => $http->post($url, $request->all()),
-            default => abort(405, 'HTTP method not supported'),
-        };
+        $options = $request->isMethod('GET')
+            ? ['query' => $request->query()]
+            : ['json' => $request->all()];
 
-        return response($res->body(), $res->status())
+        $res = $http->send($request->method(), $url, $options);
+
+        $response = response($res->body(), $res->status())
             ->header('Content-Type', 'application/json');
+
+        foreach ($res->headers()['Set-Cookie'] ?? [] as $cookie) {
+            $response->headers->set('Set-Cookie', $cookie, false);
+        }
+
+        return $response;
 
     } catch (ConnectionException $e) {
         logger()->error($e);

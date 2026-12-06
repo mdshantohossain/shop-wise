@@ -3,16 +3,15 @@
 namespace App\Services;
 
 use App\Events\SellerRegisteredEvent;
-use App\Http\Requests\SellerRegisterRequest;
 use App\Models\User;
 use App\Models\UserSession;
-use App\Models\UserSessionToken;
+use App\Models\RefreshToken;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Random\RandomException;
-use function Symfony\Component\String\u;
+use Illuminate\Http\Exceptions\HttpResponseException;
 
 class AuthService
 {
@@ -80,13 +79,27 @@ class AuthService
      *      email: string,
      *      password: string,
      * } $inputs
-     *
+     * @param array $portal
      * @return array
      * @throws \Throwable
      */
-    public function login(array $inputs): array
+    public function login(array $inputs, array $portal): array
     {
         $user = User::where('email', $inputs['email'])->first();
+
+        if($user && !in_array($user->role, $portal)) {
+
+            $message = $user->role === 'system'
+                ? "Please use the admin portal (www.admin.shopwise.com) to sign in with an administrator account."
+                : "This portal is restricted to administrators only.";
+
+            throw new HttpResponseException(
+                response()->json([
+                    'status'  => false,
+                    'message' => $message,
+                ], 403)
+            );
+        }
 
         // Check authentication
         if (!$user || !Hash::check(
@@ -112,22 +125,21 @@ class AuthService
             ]);
         }
 
-       return DB::transaction(function () use ($user, $inputs) {
+        return DB::transaction(function () use ($user, $inputs) {
 
-           $session = UserSession::create([
-               'user_id' => $user->id,
-               'session_id' => (string) Str::uuid(),
-               'device_name' => $inputs['device_name'],
-               'device_type' => $inputs['device_type'],
-               'ip_address' => request()->ip(),
-               'user_agent' => request()->userAgent(),
-               'expires_at' => config('authentication.refresh_ttl'),
-               'used_at' => now(),
-           ]);
+            $session = UserSession::create([
+                'user_id' => $user->id,
+                'session_id' => (string) Str::uuid(),
+                'device_name' => $inputs['device_name'],
+                'device_type' => $inputs['device_type'],
+                'ip_address' => request()->ip(),
+                'user_agent' => request()->userAgent(),
+                'expires_at' => now()->addSeconds(config('authentication.refresh_ttl') ?? 100),
+                'used_at' => now(),
+            ]);
 
-           return $this->issueCredentials($user, $session);
-
-       });
+            return $this->issueCredentials($user, $session);
+        });
     }
 
     /**
@@ -140,7 +152,10 @@ class AuthService
     {
         $accessToken = auth('api')
             ->claims([
+                'sub' => $user->id,
                 'sid' => $session->session_id,
+                'iss' => config('authentication.jwt_iss'),
+                'aud' => 'shopwise-api',
             ])
             ->login($user);
 
@@ -150,9 +165,9 @@ class AuthService
 
         $refreshToken = bin2hex(random_bytes(48));
 
-        UserSessionToken::create([
+        $newToken = RefreshToken::create([
             'user_session_id' => $session->id,
-            'token_hash' => hash('sha256', $refreshToken),
+            'refresh_token' => hash('sha256', $refreshToken),
             'expires_at' => $session->expires_at,
         ]);
 
@@ -162,96 +177,111 @@ class AuthService
 
         return [
             'user' => $user,
-            'session_id' => $session->session_id,
             'access_token' => $accessToken,
             'refresh_token' => $refreshToken,
-            'expires_in' => config('authentication.refresh_ttl'),
+            'expires_at' => $newToken->expires_at
         ];
     }
 
     /**
      * Rotate refresh token and issue a new access token.
+     * @throws \Throwable
      */
     public function refresh(string $refreshToken): array
     {
-        $hash = hash('sha256', $refreshToken);
+        $hashedToken = hash('sha256', $refreshToken);
 
-        $result = DB::transaction(function () use ($hash) {
+        $result = DB::transaction(function () use ($hashedToken) {
 
-            $tokenRecord = UserSessionToken::where(
-                'token_hash',
-                $hash
-            )->lockForUpdate()->first();
+            $oldRefreshToken = RefreshToken::where('refresh_token', $hashedToken)
+                ->lockForUpdate()
+                ->first();
 
-            if (!$tokenRecord) {
-                return ['invalid' => true];
+            if (!$oldRefreshToken) {
+                return [
+                    'invalid' => true,
+                    'message' => 'Refresh token not found.',
+                ];
             }
 
-            $session = UserSession::whereKey(
-                $tokenRecord->user_session_id
-            )->lockForUpdate()->first();
+            $session = UserSession::whereKey($oldRefreshToken->user_session_id)
+                ->lockForUpdate()
+                ->first();
 
             if (!$session) {
-                return ['invalid' => true];
+                return [
+                    'invalid' => true,
+                    'message' => 'Session not found.',
+                ];
             }
 
-            // Detect refresh token reuse
-            if (
-                $tokenRecord->used_at !== null ||
-                $tokenRecord->revoked_at !== null
-            ) {
-                $session->update([
-                    'revoked_at' => now(),
-                    'token_id' => null,
-                ]);
+            $user = $session->user;
 
-                $session->tokens()
-                    ->whereNull('revoked_at')
-                    ->update([
+            // Detect refresh token reuse
+            if ($oldRefreshToken->used_at !== null) {
+
+                if ($session->revoked_at === null) {
+                    $session->update([
                         'revoked_at' => now(),
+                        'token_id' => null,
                     ]);
 
-                return ['reuse_detected' => true];
+                    $session->tokens()
+                        ->whereNull('revoked_at')
+                        ->update([
+                            'revoked_at' => now(),
+                        ]);
+                }
+
+                // remove all sessions
+                $this->logoutAll($user);
+
+                return [
+                    'reuse_detected' => true,
+                    'message' => 'Refresh token reuse detected. Please login again.',
+                ];
             }
 
             if (
                 $session->revoked_at !== null ||
                 $session->expires_at->isPast() ||
-                $tokenRecord->expires_at->isPast()
+                $oldRefreshToken->expires_at->isPast()
             ) {
-                return ['invalid' => true];
+                return [
+                    'invalid' => true,
+                    'message' => 'Session expired.'
+                ];
             }
 
-            $user = $session->user;
-
+            // account suspended
             if (!$user || (int) $user->status !== 1) {
                 $session->update([
                     'revoked_at' => now(),
                     'token_id' => null,
                 ]);
 
-                return ['invalid' => true];
+                return [
+                    'invalid' => true,
+                    'message' => 'Account suspended',
+                ];
             }
 
             // Mark previous refresh token as used
-            $tokenRecord->update([
+            $oldRefreshToken->update([
                 'used_at' => now(),
             ]);
 
             // Generate next token pair
-            $credentials = $this->issueCredentials(
-                $user,
-                $session
-            );
+            $credentials = $this->issueCredentials($user, $session);
 
             // Link old token to new token
-            $newTokenRecord = UserSessionToken::where(
-                'token_hash',
+            $newTokenRecord = RefreshToken::where(
+                'refresh_token',
                 hash('sha256', $credentials['refresh_token'])
             )->firstOrFail();
 
-            $tokenRecord->update([
-                'replaced_by_id' => $newTokenRecord->id,
+            $newTokenRecord->update([
+                'parent_id' => $oldRefreshToken->id,
             ]);
 
             $session->update([
@@ -263,18 +293,22 @@ class AuthService
             ];
         });
 
-        if (isset($result['reuse_detected'])) {
-            throw ValidationException::withMessages([
-                'refresh_token' => [
-                    'Refresh token reuse detected. Please login again.',
-                ],
-            ]);
+        if (isset($result['invalid'])) {
+            throw new HttpResponseException(
+                response()->json([
+                    'status'  => false,
+                    'message' => $result['message'],
+                ], 401)
+            );
         }
 
-        if (isset($result['invalid'])) {
-            throw ValidationException::withMessages([
-                'refresh_token' => ['Invalid or expired session.'],
-            ]);
+        if (isset($result['reuse_detected'])) {
+            throw new HttpResponseException(
+                response()->json([
+                    'status' => false,
+                    'message' => $result['message'],
+                ], 401)
+            );
         }
 
         return $result['credentials'];
@@ -288,8 +322,8 @@ class AuthService
     {
         DB::transaction(function () use ($refreshToken) {
 
-            $token = UserSessionToken::where(
-                'token_hash',
+            $token = RefreshToken::where(
+                'refresh_token',
                 hash('sha256', $refreshToken)
             )->lockForUpdate()->first();
 
@@ -320,6 +354,7 @@ class AuthService
 
     /**
      * Revoke all active sessions of a user.
+     * @throws \Throwable
      */
     public function logoutAll(User $user): void
     {

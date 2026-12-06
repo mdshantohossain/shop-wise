@@ -4,29 +4,34 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SellerController;
 use App\Http\Controllers\AuthController;
 
+// retrieve user + access token
+Route::post('/auth/refresh', [AuthController::class, 'refresh']);
+
 Route::prefix('v1')->group(function () {
 
     Route::prefix('auth')->controller(AuthController::class)->group(function () {
+
         // Public
-        Route::post('/login', [AuthController::class, 'login']);
+        Route::post('/login', 'login');
+        Route::post('/register', 'register');
 
         // Protected
         Route::middleware(['auth:api', 'session.active'])->group(function () {
-        Route::get('/me', 'me');
-        Route::post('/register', 'register');
-        Route::post('/web/logout', 'webLogout');
-        Route::post('/mobile/logout', 'mobileLogout');
+            // auth refresh
 
-        Route::post('/logout-all', 'logoutAll');
+            Route::post('/logout', 'logout');
 
-        Route::delete('/sessions/{sessionId}', 'revokeSession');
+            Route::post('/logout-all', 'logoutAll');
+
+            Route::delete('/sessions/{sessionId}', 'revokeSession');
         });
     });
 
-    Route::middleware('trusted.web')->group(function () {
-        Route::post('/web/refresh', [AuthController::class, 'webRefreshToken']);
-        Route::post('/mobile/refresh', [AuthController::class, 'mobileRefreshToken']);
+    Route::prefix('system')->group(function () {
+        Route::post('/login', [AuthController::class, 'systemLogin']);
+
     });
+
 
     Route::post('/seller/register', [SellerController::class, 'register']);
 });

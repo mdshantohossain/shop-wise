@@ -23,10 +23,19 @@ class SuperAdminSeeder extends Seeder
 
         User::firstOrCreate([
             'name' => 'Test User',
-            'email' => 'test@gmail.com',
-            'phone' => '+8801799630818',
+            'email' => 'user@shopwise.com',
+            'phone' => '+8801799630819',
             'password' => bcrypt('password'),
             'role' => 'user',
+            'status' => 1,
+        ]);
+
+        User::firstOrCreate([
+            'name' => 'Test User',
+            'email' => 'seller@shopwise.com',
+            'phone' => '+8801799630110',
+            'password' => bcrypt('password'),
+            'role' => 'seller',
             'status' => 1,
         ]);
     }

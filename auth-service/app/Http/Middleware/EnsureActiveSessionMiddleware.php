@@ -16,6 +16,7 @@ class EnsureActiveSessionMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
+
        $payload = auth('api')->payload();
 
        $sessionId = $payload->get('sid');

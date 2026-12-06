@@ -8,15 +8,13 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
-use service\Catalog\app\Http\Request\ProductCreateRequest;
-use service\Catalog\app\Models\Category;
-use service\Catalog\app\Models\OtherImage;
-use service\Catalog\app\Models\Product;
-use service\Catalog\app\Models\ProductPolicy;
-use service\Catalog\app\Models\SubCategory;
+use App\Http\Request\ProductCreateRequest;
+use App\Models\Category;
+use App\Models\OtherImage;
+use App\Models\Product;
+use App\Models\ProductPolicy;
+use App\Models\SubCategory;
 use Throwable;
-use function catalog\isAuthorized;
-use function catalog\removeImage;
 
 class ProductController extends Controller
 {
@@ -37,7 +35,8 @@ class ProductController extends Controller
                 ->withAvg('reviews', 'rating')
                 ->where('status', 1)
                 ->take(30)
-                ->get();
+                ->get()
+                ->toArray();
         });
 
         return response()->json([
@@ -59,7 +58,8 @@ class ProductController extends Controller
                 ->where('status', 1)
                 ->where('is_trending', 1)
                 ->take(30)
-                ->get();
+                ->get()
+                ->toArray();
         });
 
         return response()->json([
@@ -80,8 +80,6 @@ class ProductController extends Controller
 
     public function create(): View
     {
-        // check permission of current user
-        isAuthorized('product create');
 
         return view('admin.product.create', [
             'categories' => Category::where('status',  1)->get(),
@@ -149,8 +147,6 @@ class ProductController extends Controller
             return back()->with('error', 'Product could not be updated');
         }
 
-        $this->clearProductCache($updatedProduct);
-
         // updating redis cache for product
         $this->updateRedisCacheForProduct();
 
@@ -182,7 +178,6 @@ class ProductController extends Controller
                 $otherImage->delete();
             }
 
-            $this->clearProductCache($product);
 
             $product->delete();
 
@@ -198,17 +193,6 @@ class ProductController extends Controller
     public function updateRedisCacheForProduct(): void
     {
         Cache::forget($this->redisKey);
-    }
-
-    public function clearProductCache(Product $product)
-    {
-        $productDetailKey = "product_detail:{$product->slug}";
-        Cache::forget($productDetailKey);
-
-        Cache::forget($this->redisKey);
-        Cache::forget($this->exclusiveRedisKey);
-        Cache::forget($this->trendingRedisKey);
-        Cache::forget($this->redisSlugKey);
     }
 
     public function getProductDetail(string $slug): JsonResponse

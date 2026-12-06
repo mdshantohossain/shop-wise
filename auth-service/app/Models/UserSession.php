@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\RefreshToken;
 
 class UserSession extends Model
 {
@@ -16,6 +17,7 @@ class UserSession extends Model
             'expires_at' => 'datetime',
             'last_used_at' => 'datetime',
             'revoked_at' => 'datetime',
+
         ];
     }
 
@@ -27,7 +29,7 @@ class UserSession extends Model
     public function tokens(): HasMany
     {
         return $this->hasMany(
-            UserSessionToken::class
+            RefreshToken::class
         );
     }
 }

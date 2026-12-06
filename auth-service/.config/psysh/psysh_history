@@ -1,0 +1,25 @@
+\App\Models\User::all();
+exit
+exit
+App\Models\UserSessionToken::all();
+exit
+App\Models\User::all()
+App\Models\UserSession::where('user_id', 2)->get()
+App\Models\UserSession::where('user_id', 2)->get()
+App\Models\UserSession::all()
+clear
+App\Models\UserSession::last()
+App\Models\UserSession::lastest()->first();
+App\Models\UserSession::latest()->first();
+clear
+exit
+App\Models\UserSessionToken::all();
+App\Models\UserSessionToken::all();
+App\Models\UserSessionToken::all();
+exit
+App\Models\UserSession::all();
+App\Models\UserSessionToken::all();
+App\Models\UserSessionToken::all();
+App\Models\UserSessionToken::all();
+App\Models\UserSessionToken::all();
+exit

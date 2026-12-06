@@ -3,9 +3,9 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use service\Catalog\app\Models\Brand;
-use service\Catalog\app\Models\Category;
-use service\Catalog\app\Models\SubCategory;
+use App\Models\Brand;
+use App\Models\Category;
+use App\Models\SubCategory;
 
 return new class extends Migration
 {
@@ -49,7 +49,7 @@ return new class extends Migration
             $table->boolean('is_export')->default(0)->comment('0: false, 1: true');
             $table->boolean('product_owner')->default(0)->comment('0: own, 1: cj dropshopping, 2: ali express');
             $table->boolean('status')->comment('0: Published, 1: Unpublished');
-            $table->text('slug')->unique()->index();
+            $table->string('slug')->unique()->index();
             $table->timestamps();
         });
     }

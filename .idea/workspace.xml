@@ -1,622 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
     <list default="true" id="762c2da7-8503-4237-9926-0e67a15c6d74" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/.editorconfig" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/.npmrc" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/AGENTS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/CLAUDE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/app/Http/Controllers/Controller.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/app/Models/User.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/app/Providers/AppServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/artisan" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/bootstrap/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/bootstrap/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/bootstrap/providers.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/composer.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/composer.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/config/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/config/auth.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/config/cache.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/config/database.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/config/filesystems.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/config/logging.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/config/mail.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/config/queue.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/config/services.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/config/session.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/database/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/database/factories/UserFactory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/database/migrations/0001_01_01_000000_create_users_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/database/migrations/0001_01_01_000001_create_cache_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/database/migrations/0001_01_01_000002_create_jobs_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/database/seeders/DatabaseSeeder.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/phpunit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/public/.htaccess" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/public/index.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/public/robots.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/resources/css/app.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/resources/js/app.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/resources/views/welcome.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/routes/console.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/app/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/app/private/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/app/public/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/framework/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/framework/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/framework/cache/data/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/framework/cache/locks/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/framework/sessions/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/framework/testing/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/framework/views/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/storage/logs/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/tests/Feature/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/tests/TestCase.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/tests/Unit/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analytics-service/vite.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/.bash_history" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/.editorconfig" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/.npmrc" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/AGENTS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/CLAUDE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/Http/Controllers/AuthController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/Http/Controllers/Controller.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/Models/User.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/Providers/AppServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/app/helper.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/artisan" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/bootstrap/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/bootstrap/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/bootstrap/providers.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/composer.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/composer.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/auth.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/cache.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/database.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/filesystems.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/logging.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/mail.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/queue.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/sanctum.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/services.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/config/session.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/database/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/database/factories/UserFactory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/database/migrations/0001_01_01_000000_create_users_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/database/migrations/0001_01_01_000001_create_cache_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/database/migrations/0001_01_01_000002_create_jobs_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/database/migrations/2026_10_09_180905_create_personal_access_tokens_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/database/seeders/DatabaseSeeder.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/docker/php/development.ini" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/docker/php/production.ini" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/phpunit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/public/.htaccess" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/public/index.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/public/robots.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/resources/css/app.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/resources/js/app.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/routes/api.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/routes/console.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/storage/app/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/storage/app/private/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/storage/app/public/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/storage/framework/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/storage/framework/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/storage/framework/cache/data/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/storage/framework/sessions/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/storage/framework/testing/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/storage/framework/views/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/storage/logs/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/tests/Feature/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/tests/TestCase.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/tests/Unit/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/api-gateway/vite.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/.editorconfig" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/.npmrc" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/AGENTS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/CLAUDE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Events/SellerRegisteredEvent.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Events/UserRegisteredEvent.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Controllers/AuthController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Controllers/BranchController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Controllers/Controller.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Controllers/SellerController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Controllers/SellerPaymentSettingController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Controllers/SellerSettingController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Controllers/SellerShippingSettingController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Controllers/UserAddressController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Middleware/EnsureActiveSessionMiddleware.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Middleware/EnsureTrustedWebOriginMiddleware.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Requests/LoginRequest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Requests/SellerRegisterRequest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Requests/UserRegisterRequest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Http/Resources/UserResource.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Listeners/CreateSellerAccountListener.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Models/Branch.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Models/Seller.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Models/SellerPaymentSetting.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Models/SellerSetting.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Models/SellerShippingSetting.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Models/User.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Models/UserAddress.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Models/UserSession.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Models/UserSessionToken.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Providers/AppServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Services/AuthService.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Services/RabbitMQPublisher.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/app/Supports/AuthCookie.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/artisan" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/bootstrap/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/bootstrap/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/bootstrap/providers.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/composer.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/composer.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/auth.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/authentication.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/cache.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/cors.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/database.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/filesystems.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/jwt.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/logging.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/mail.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/queue.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/sanctum.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/services.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/config/session.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/factories/UserFactory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/0001_01_01_000000_create_users_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/0001_01_01_000001_create_cache_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/0001_01_01_000002_create_jobs_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/2026_10_10_062907_create_personal_access_tokens_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/2026_10_10_063552_create_sellers_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/2026_10_11_144231_create_seller_settings_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/2026_10_11_155740_create_user_addresses_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/2026_10_11_163909_create_branches_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/2026_10_11_175138_create_seller_shipping_settings_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/2026_11_06_100239_create_user_sessions_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/migrations/2026_11_06_100245_create_user_session_tokens_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/seeders/DatabaseSeeder.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/database/seeders/SuperAdminSeeder.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/phpunit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/public/.htaccess" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/public/index.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/public/robots.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/resources/css/app.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/resources/js/app.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/resources/views/welcome.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/routes/api.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/routes/console.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/app/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/app/private/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/app/public/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/framework/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/framework/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/framework/cache/data/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/framework/cache/locks/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/framework/sessions/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/framework/testing/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/framework/views/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/storage/logs/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/tests/Feature/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/tests/TestCase.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/tests/Unit/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/auth-service/vite.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/.editorconfig" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/.npmrc" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/AGENTS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/CLAUDE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/BrandController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/CategoryController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/Controller.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/InventoryController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/ProductController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/ProductPolicyController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/ProductRejectionController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/ProductWarrantyController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/ReviewController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/SearchController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/SubCategoryController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Request/CategoryRequest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Request/ProductCreateRequest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Http/Request/SubCategoryRequest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/Brand.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/Category.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/Inventory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/OtherImage.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/Product.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/ProductPolicy.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/ProductRejection.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/ProductVariant.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/ProductWarranty.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/Review.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/ReviewImage.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/SubCategory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Models/User.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Providers/AppServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Services/CategoryService.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Services/ProductPolicyService.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Services/ProductService.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Services/ReviewService.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/app/Services/SubCategoryService.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/artisan" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/bootstrap/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/bootstrap/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/bootstrap/providers.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/composer.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/composer.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/auth.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/cache.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/database.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/filesystems.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/logging.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/mail.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/queue.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/sanctum.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/services.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/config/session.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/factories/UserFactory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/0001_01_01_000000_create_users_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/0001_01_01_000001_create_cache_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/0001_01_01_000002_create_jobs_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_05_07_101542_create_sub_categories_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_10_02_150759_create_product_policies_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_165736_create_products_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_170036_create_other_images_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_170314_create_product_variants_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_170451_create_reviews_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_12_05_054346_create_review_images_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2026_09_07_180358_create_personal_access_tokens_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2026_10_12_132726_create_inventories_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2026_10_12_182305_create_product_rejections_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2026_10_12_182711_create_product_warranties_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/database/seeders/DatabaseSeeder.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/docker/php/development.ini" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/docker/php/production.ini" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/phpunit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/public/.htaccess" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/public/index.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/public/robots.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/resources/css/app.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/resources/js/app.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/resources/views/welcome.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/routes/api.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/routes/console.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/storage/app/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/storage/app/private/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/storage/app/public/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/storage/framework/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/storage/framework/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/storage/framework/cache/data/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/storage/framework/sessions/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/storage/framework/testing/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/storage/framework/views/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/storage/logs/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/tests/Feature/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/tests/TestCase.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/tests/Unit/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/catalog-service/vite.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/compose.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infrastructure/docs/architecture.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infrastructure/docs/networking.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infrastructure/mysql/init.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infrastructure/nginx/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infrastructure/nginx/nginx.conf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/infrastructure/rabbitmq/rabbitmq.conf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/.editorconfig" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/.npmrc" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/AGENTS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/CLAUDE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/app/Console/Commands/ConsumeUserRegistered.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/app/Http/Controllers/Controller.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/app/Models/User.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/app/Providers/AppServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/app/Services/MailServices.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/artisan" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/bootstrap/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/bootstrap/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/bootstrap/providers.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/composer.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/composer.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/config/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/config/auth.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/config/cache.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/config/database.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/config/filesystems.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/config/logging.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/config/mail.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/config/queue.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/config/services.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/config/session.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/database/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/database/factories/UserFactory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/database/migrations/0001_01_01_000000_create_users_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/database/migrations/0001_01_01_000001_create_cache_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/database/migrations/0001_01_01_000002_create_jobs_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/database/seeders/DatabaseSeeder.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/phpunit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/public/.htaccess" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/public/index.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/public/robots.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/resources/css/app.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/resources/js/app.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/resources/views/auth/verify-mail.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/routes/console.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/app/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/app/private/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/app/public/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/framework/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/framework/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/framework/cache/data/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/framework/cache/locks/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/framework/sessions/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/framework/testing/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/framework/views/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/storage/logs/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/tests/Feature/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/tests/TestCase.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/tests/Unit/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/mail-service/vite.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/.editorconfig" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/.npmrc" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/AGENTS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/CLAUDE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/Notification/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/Payment/app/Http/Controllers/PaymentController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/Payment/app/Providers/PaymentServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/Payment/database/migrations/2026_03_03_210537_create_transactions_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/Payment/routes/api.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/Payment/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/app/Http/Controllers/Controller.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/app/Models/User.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/app/Providers/AppServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/artisan" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/bootstrap/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/bootstrap/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/bootstrap/providers.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/composer.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/composer.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/config/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/config/auth.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/config/cache.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/config/database.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/config/filesystems.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/config/logging.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/config/mail.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/config/queue.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/config/services.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/config/session.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/database/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/database/factories/UserFactory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/database/migrations/0001_01_01_000000_create_users_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/database/migrations/0001_01_01_000001_create_cache_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/database/migrations/0001_01_01_000002_create_jobs_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/database/seeders/DatabaseSeeder.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/phpunit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/public/.htaccess" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/public/index.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/public/robots.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/resources/css/app.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/resources/js/app.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/resources/views/welcome.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/routes/console.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/storage/app/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/storage/app/private/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/storage/app/public/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/storage/framework/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/storage/framework/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/storage/framework/cache/data/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/storage/framework/sessions/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/storage/framework/testing/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/storage/framework/views/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/storage/logs/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/tests/Feature/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/tests/TestCase.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/tests/Unit/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notification-service/vite.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/.editorconfig" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/.npmrc" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/AGENTS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/CLAUDE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/Order/app/Http/Controllers/OrderController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/Order/app/Http/Controllers/OrderDetailController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/Order/app/Models/Order.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/Order/app/Models/OrderDetail.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/Order/app/Providers/OrderServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/Order/database/migrations/2025_07_05_072947_create_orders_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/Order/database/migrations/2025_11_13_170626_create_order_details_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/Order/routes/api.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/Order/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/app/Http/Controllers/Controller.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/app/Models/User.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/app/Providers/AppServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/artisan" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/bootstrap/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/bootstrap/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/bootstrap/providers.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/composer.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/composer.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/config/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/config/auth.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/config/cache.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/config/database.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/config/filesystems.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/config/logging.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/config/mail.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/config/queue.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/config/services.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/config/session.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/database/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/database/factories/UserFactory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/database/migrations/0001_01_01_000000_create_users_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/database/migrations/0001_01_01_000001_create_cache_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/database/migrations/0001_01_01_000002_create_jobs_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/database/seeders/DatabaseSeeder.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/phpunit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/public/.htaccess" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/public/index.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/public/robots.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/resources/css/app.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/resources/js/app.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/resources/views/welcome.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/routes/console.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/storage/app/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/storage/app/private/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/storage/app/public/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/storage/framework/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/storage/framework/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/storage/framework/cache/data/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/storage/framework/sessions/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/storage/framework/testing/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/storage/framework/views/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/storage/logs/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/tests/Feature/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/tests/TestCase.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/tests/Unit/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/order-service/vite.config.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/.editorconfig" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/.env.example" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/.gitattributes" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/.npmrc" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/AGENTS.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/CLAUDE.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/Payment/app/Http/Controllers/PaymentController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/Payment/app/Providers/PaymentServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/Payment/database/migrations/2026_03_03_210537_create_transactions_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/Payment/routes/api.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/Payment/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/app/Http/Controllers/Controller.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/app/Http/Controllers/SellerBankAccountController.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/app/Models/SellerBankAccount.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/app/Models/User.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/app/Providers/AppServiceProvider.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/artisan" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/bootstrap/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/bootstrap/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/bootstrap/providers.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/composer.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/composer.lock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/app.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/auth.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/cache.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/database.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/filesystems.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/logging.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/mail.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/queue.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/sanctum.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/services.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/config/session.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/database/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/database/factories/UserFactory.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/database/migrations/0001_01_01_000000_create_users_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/database/migrations/0001_01_01_000001_create_cache_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/database/migrations/0001_01_01_000002_create_jobs_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/database/migrations/2026_10_12_113159_create_personal_access_tokens_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/database/migrations/2026_10_12_113346_create_seller_bank_accounts_table.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/database/seeders/DatabaseSeeder.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/phpunit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/public/.htaccess" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/public/favicon.ico" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/public/index.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/public/robots.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/resources/css/app.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/resources/js/app.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/resources/views/welcome.blade.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/routes/api.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/routes/console.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/routes/web.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/storage/app/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/storage/app/private/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/storage/app/public/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/storage/framework/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/storage/framework/cache/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/storage/framework/cache/data/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/storage/framework/sessions/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/storage/framework/testing/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/storage/framework/views/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/storage/logs/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/tests/Feature/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/tests/TestCase.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/tests/Unit/ExampleTest.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/payment-service/vite.config.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/api-gateway/config/authentication.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/auth-service/storage/keys/jwt-public.pem" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/catalog-service/app/helpers.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_05_07_101538_create_categories_table.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/infrastructure/keys/jwt-public.pem" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/analytics-service/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/analytics-service/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/analytics-service/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/analytics-service/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/.env.example" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/Http/Controllers/AuthController.php" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/Http/Controllers/AuthController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/app/helper.php" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/helper.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/api-gateway/routes/api.php" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/routes/api.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/app/Http/Controllers/AuthController.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/app/Http/Controllers/AuthController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/app/Http/Middleware/EnsureActiveSessionMiddleware.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/app/Http/Middleware/EnsureActiveSessionMiddleware.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/app/Http/Middleware/EnsureTrustedWebOriginMiddleware.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/app/Http/Resources/UserResource.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/app/Http/Resources/UserResource.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/app/Models/UserSession.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/app/Models/UserSession.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/app/Models/UserSessionToken.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/app/Services/AuthService.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/app/Services/AuthService.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/app/Supports/AuthCookie.php" beforeDir="false" afterPath="$PROJECT_DIR$/api-gateway/app/Supports/AuthCookie.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/bootstrap/app.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/bootstrap/app.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/config/authentication.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/config/authentication.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/config/jwt.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/config/jwt.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/database/migrations/0001_01_01_000000_create_users_table.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/database/migrations/0001_01_01_000000_create_users_table.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/database/migrations/2026_11_06_100239_create_user_sessions_table.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/database/migrations/2026_11_06_100239_create_user_sessions_table.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/database/migrations/2026_11_06_100245_create_user_session_tokens_table.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/database/seeders/SuperAdminSeeder.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/database/seeders/SuperAdminSeeder.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth-service/routes/api.php" beforeDir="false" afterPath="$PROJECT_DIR$/auth-service/routes/api.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/CategoryController.php" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/CategoryController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/ProductController.php" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/app/Http/Controllers/ProductController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/database/migrations/2025_05_07_101542_create_sub_categories_table.php" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_05_07_101542_create_sub_categories_table.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_165736_create_products_table.php" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_165736_create_products_table.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_170036_create_other_images_table.php" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_170036_create_other_images_table.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_170314_create_product_variants_table.php" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_170314_create_product_variants_table.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_170451_create_reviews_table.php" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_11_13_170451_create_reviews_table.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/database/migrations/2025_12_05_054346_create_review_images_table.php" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/database/migrations/2025_12_05_054346_create_review_images_table.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/database/seeders/DatabaseSeeder.php" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/database/seeders/DatabaseSeeder.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catalog-service/routes/api.php" beforeDir="false" afterPath="$PROJECT_DIR$/catalog-service/routes/api.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/order-service/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/order-service/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/order-service/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/order-service/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/payment-service/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/payment-service/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/payment-service/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/payment-service/composer.lock" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -1542,12 +978,17 @@
       <path value="$PROJECT_DIR$/analytics-service/vendor/sebastian/lines-of-code" />
       <path value="$PROJECT_DIR$/analytics-service/vendor/symfony/polyfill-mbstring" />
       <path value="$PROJECT_DIR$/analytics-service/vendor/laravel/pao" />
+      <path value="$PROJECT_DIR$/api-gateway/vendor/firebase/php-jwt" />
+      <path value="$PROJECT_DIR$/analytics-service/vendor/firebase/php-jwt" />
+      <path value="$PROJECT_DIR$/catalog-service/vendor/firebase/php-jwt" />
+      <path value="$PROJECT_DIR$/order-service/vendor/firebase/php-jwt" />
+      <path value="$PROJECT_DIR$/payment-service/vendor/firebase/php-jwt" />
     </include_path>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 2
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="3M7ZEHtcrWdYSZXwby55az5ESAt" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -1560,16 +1001,22 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "temp-branch",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/shant/OneDrive/Desktop/projects/shop-wise/infrastructure/keys",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager">
-    <configuration default="true" type="ComposerRunConfigurationType" factoryName="Composer Script">
-      <option name="pathToComposerJson" value="$PROJECT_DIR$/api-gateway/composer.json" />
-      <method v="2" />
-    </configuration>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\shant\OneDrive\Desktop\projects\shop-wise\infrastructure\keys" />
+    </key>
+  </component>
+  <component name="RunManager" selected="PHPUnit.analytics-service">
     <configuration name="Main" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
       <TestRunner configuration_file="$PROJECT_DIR$/api-gateway/phpunit.xml" scope="XML" use_alternative_configuration_file="true" />
       <method v="2" />
@@ -1618,7 +1065,16 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1794703452436</updated>
-      <workItem from="1794703453519" duration="306000" />
+      <workItem from="1794703453519" duration="3999000" />
+      <workItem from="1794740221945" duration="945000" />
+      <workItem from="1794756636450" duration="321000" />
+      <workItem from="1794797367955" duration="608000" />
+      <workItem from="1795185530357" duration="2901000" />
+      <workItem from="1795260777696" duration="77000" />
+      <workItem from="1795276492662" duration="345000" />
+      <workItem from="1795290667280" duration="2962000" />
+      <workItem from="1795702333732" duration="2708000" />
+      <workItem from="1796447344534" duration="566000" />
     </task>
     <servers />
   </component>

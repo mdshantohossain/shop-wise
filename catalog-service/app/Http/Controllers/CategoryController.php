@@ -6,32 +6,37 @@ use App\Services\CategoryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
-use service\Catalog\app\Http\Request\CategoryRequest;
-use service\Catalog\app\Models\Category;
-use function catalog\isAuthorized;
-use function catalog\removeImage;
+use App\Http\Request\CategoryRequest;
+use App\Models\Category;
 
 class CategoryController extends Controller
 {
-    protected string $cacheKey = 'api.categories', $adminCacheKey = 'all.categories';
+    protected string $cacheKey = 'categories:api', $adminCacheKey = 'categories:all';
 
     public function getAllCategories()
     {
-        $categories = Cache::remember($this->cacheKey, now()->addHours(12), function () {
+        $categories = Cache::remember($this->cacheKey, now()->addHours(), function () {
             return Category::with(['subCategories', 'products' => function ($query) {
-                $query->select(['id', 'category_id', 'name', 'slug', 'image_thumbnail', 'sku',
+                $query
+                    ->select(['id', 'category_id', 'name', 'slug', 'image_thumbnail', 'sku',
                     'video_thumbnail', 'selling_price', 'original_price', 'discount',
                     'total_delivery_day', 'total_sold', 'default_sold', 'show_default_sold', 'is_free_delivery', 'is_export'])
                     ->withCount('reviews')
                     ->withAvg('reviews', 'rating')
                     ->latest()
                     ->take(6);
-            }])
+                }])
                 ->withCount('products')
-                ->where('status', 1)->get();
+                ->where('status', 1)
+                ->get()
+                ->toArray();
         });
 
-        return response()->json($categories);
+        return response()->json([
+            'success' => true,
+            'message' => 'Get all categories',
+            'data' => $categories,
+        ]);
     }
 
     public function index(): View

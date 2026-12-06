@@ -3,7 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use service\Catalog\app\Models\Product;
+use App\Models\Product;
 
 return new class extends Migration
 {
@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->string('rating')->nullable();
             $table->text('message')->nullable();
-            $table->text('slug')->unique();
+            $table->string('slug')->unique();
             $table->date('published_at')->nullable();
             $table->tinyInteger('status')->default(1);
             $table->timestamps();

@@ -20,6 +20,7 @@ class UserResource extends JsonResource
             'email' => $this->email,
             'phone' => $this->phone,
             'profile_photo_path' => $this->profile_photo_path,
+            'role' => $this->role
         ];
     }
 }

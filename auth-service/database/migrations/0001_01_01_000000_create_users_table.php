@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('phone')->unique()->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->text('profile_photo_path')->nullable();
+            $table->text('media_profile_path')->nullable();
             $table->string('google_id')->nullable();
             $table->string('facebook_id')->nullable();
             $table->enum('auth_provider', ['google', 'facebook'])->nullable();

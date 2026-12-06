@@ -12,17 +12,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('user_session_tokens', function (Blueprint $table) {
+        Schema::create('refresh_tokens', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(UserSession::class)->constrained()->cascadeOnDelete();
-            $table->char('token_hash', 64)->unique();
+            $table->char('refresh_token', 64)->unique();
             $table->timestamp('expires_at');
             $table->timestamp('used_at')->nullable();
             $table->timestamp('revoked_at')->nullable();
-
-            $table->foreignId('replaced_by_id')
+            $table->foreignId('parent_id')
                 ->nullable()
-                ->constrained('user_session_tokens')
+                ->constrained('refresh_tokens')
                 ->nullOnDelete();
 
             $table->timestamps();
@@ -39,6 +38,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('user_session_tokens');
+        Schema::dropIfExists('refresh_tokens');
     }
 };
